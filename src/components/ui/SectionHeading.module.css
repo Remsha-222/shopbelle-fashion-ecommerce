@@ -1,0 +1,47 @@
+.heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: clamp(1.75rem, 4vw, 3rem);
+}
+
+.title {
+  margin-top: 0.6rem;
+  font-size: clamp(2rem, 4.4vw, 3.4rem);
+}
+
+.title em {
+  font-style: italic;
+  font-weight: 300;
+  color: var(--mocha-deep);
+}
+
+.intro {
+  max-width: 34rem;
+  margin-top: 0.9rem;
+  color: var(--ink-soft);
+}
+
+.center {
+  justify-content: center;
+  text-align: center;
+}
+
+.center .intro {
+  margin-inline: auto;
+}
+
+.action {
+  flex-shrink: 0;
+}
+
+@media (max-width: 640px) {
+  .heading {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .center {
+    align-items: center;
+  }
+}

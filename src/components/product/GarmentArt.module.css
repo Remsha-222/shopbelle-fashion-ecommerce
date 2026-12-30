@@ -1,0 +1,129 @@
+.art {
+  --stagger: 160ms;
+  --base-delay: 80ms;
+  --duration: 900ms;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  isolation: isolate;
+  background: color-mix(in srgb, var(--backdrop) 55%, var(--surface));
+}
+
+.art[data-speed='slow'] {
+  --stagger: 320ms;
+  --base-delay: 200ms;
+  --duration: 1200ms;
+}
+
+.arch {
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  top: 8%;
+  bottom: 9%;
+  border-radius: var(--radius-arch);
+  background: radial-gradient(120% 80% at 50% 10%, color-mix(in srgb, var(--backdrop) 70%, white) 0%, var(--backdrop) 70%);
+  transform: scale(0.85);
+  opacity: 0;
+  transition:
+    transform 1s var(--ease-out),
+    opacity 0.8s var(--ease-out);
+}
+
+.floor {
+  position: absolute;
+  left: 22%;
+  right: 22%;
+  bottom: 6%;
+  height: 5%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(58, 44, 38, 0.28), transparent);
+  transform: scaleX(0.3);
+  opacity: 0;
+  transition:
+    transform 1.2s var(--ease-out) 0.4s,
+    opacity 1s ease 0.4s;
+}
+
+.stage {
+  position: absolute;
+  inset: 0;
+  perspective: 900px;
+  transform-style: preserve-3d;
+  transition: transform 0.8s var(--ease-out);
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  opacity: 0;
+  backface-visibility: hidden;
+  filter: drop-shadow(0 10px 12px rgba(58, 44, 38, 0.16));
+  transition:
+    transform var(--duration) var(--ease-spring),
+    opacity calc(var(--duration) * 0.6) ease;
+  transition-delay: calc(var(--base-delay) + var(--i) * var(--stagger));
+}
+
+/* Starting positions: each piece waits off its "seam" */
+.layer[data-role='core'] {
+  transform: translate3d(0, -22%, 60px) rotateX(55deg) scale(0.92);
+}
+.layer[data-role='left'] {
+  transform: translate3d(-26%, -4%, 80px) rotateY(-85deg) rotateZ(-14deg);
+}
+.layer[data-role='right'] {
+  transform: translate3d(26%, -4%, 80px) rotateY(85deg) rotateZ(14deg);
+}
+.layer[data-role='below'] {
+  transform: translate3d(0, 34%, 40px) rotateX(-65deg);
+}
+.layer[data-role='above'] {
+  transform: translate3d(0, -40%, 0) rotateZ(-18deg);
+}
+.layer[data-role='detail'] {
+  transform: translate3d(0, 0, 140px) scale(1.25);
+  filter: none;
+}
+
+/* Assembled */
+.assembled .arch {
+  transform: none;
+  opacity: 1;
+}
+.assembled .floor {
+  transform: none;
+  opacity: 1;
+}
+.assembled .layer {
+  opacity: 1;
+  transform: none;
+}
+
+/* Gallery views */
+.art[data-view='back'] .stage {
+  transform: scaleX(-1);
+}
+.art[data-view='back'] .layer[data-role='detail'] {
+  opacity: 0.18;
+}
+.art[data-view='detail'] .stage {
+  transform: scale(2) translateY(12%);
+}
+.art[data-view='detail'] .arch,
+.art[data-view='detail'] .floor {
+  opacity: 0;
+}
+.art[data-view='styled'] {
+  background: color-mix(in srgb, var(--garment) 30%, var(--espresso));
+}
+.art[data-view='styled'] .arch {
+  background: radial-gradient(110% 80% at 50% 0%, color-mix(in srgb, var(--backdrop) 80%, white), color-mix(in srgb, var(--backdrop) 60%, var(--espresso)));
+}
+.art[data-view='styled'] .stage {
+  transform: rotate(-5deg) scale(0.92);
+}

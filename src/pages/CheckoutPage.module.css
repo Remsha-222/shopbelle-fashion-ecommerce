@@ -1,0 +1,253 @@
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: start;
+}
+
+.form {
+  display: grid;
+  gap: 2.2rem;
+}
+
+.form fieldset {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.form legend {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+}
+
+.form legend span {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--espresso);
+  color: var(--cream);
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.delivery {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.deliveryOption {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-raised);
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+.deliveryOption input {
+  accent-color: var(--espresso);
+  width: 18px;
+  height: 18px;
+}
+
+.deliveryOption span {
+  display: grid;
+  flex: 1;
+}
+
+.deliveryOption small {
+  color: var(--ink-muted);
+}
+
+.selected {
+  border-color: var(--espresso);
+  box-shadow: inset 0 0 0 1px var(--espresso);
+}
+
+.paymentNotice {
+  display: grid;
+  gap: 0.4rem;
+  padding: 1.1rem 1.2rem;
+  border-left: 3px solid var(--sage);
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--sage) 18%, var(--surface));
+  font-size: 0.92rem;
+}
+
+.paymentNotice p {
+  color: var(--ink-soft);
+}
+
+.summary {
+  position: sticky;
+  top: calc(var(--header-h) + 1.5rem);
+  display: grid;
+  gap: 1.2rem;
+  padding: 1.6rem;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--line-soft);
+}
+
+.summary h2 {
+  font-size: 1.5rem;
+}
+
+.summary ul {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.summary li {
+  display: grid;
+  grid-template-columns: 56px 1fr auto;
+  align-items: center;
+  gap: 0.9rem;
+  font-size: 0.88rem;
+}
+
+.summary li div:nth-child(2) {
+  display: grid;
+}
+
+.summary li small {
+  color: var(--ink-muted);
+}
+
+.summaryThumb {
+  position: relative;
+  border-radius: 8px;
+}
+
+.summaryThumb > div {
+  border-radius: 8px;
+}
+
+.summaryThumb span {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--espresso);
+  color: var(--cream);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.summary dl {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.summary dl div {
+  display: flex;
+  justify-content: space-between;
+}
+
+.summary dt {
+  color: var(--ink-soft);
+}
+
+.summary dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.total dt,
+.total dd {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+}
+
+.edit {
+  justify-self: start;
+  font-size: 0.86rem;
+  font-weight: 600;
+  border-bottom: 1px solid currentColor;
+}
+
+.confirmation {
+  display: grid;
+  justify-items: center;
+  gap: 1.2rem;
+  max-width: 640px;
+  padding-block: clamp(4rem, 10vw, 7rem) 0;
+  text-align: center;
+}
+
+.confirmation h1 {
+  font-size: clamp(2.6rem, 6vw, 4.2rem);
+}
+
+.confirmation h1 em {
+  font-weight: 300;
+  color: var(--mocha-deep);
+}
+
+.confirmation p {
+  color: var(--ink-soft);
+}
+
+.confirmIcon {
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: var(--sage);
+  color: var(--espresso);
+  animation: confirmIn 0.9s var(--ease-spring);
+}
+
+@keyframes confirmIn {
+  from {
+    transform: perspective(500px) rotateY(180deg) scale(0.4);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 960px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+  .summary {
+    position: static;
+    order: -1;
+  }
+}
+
+@media (max-width: 520px) {
+  .row {
+    grid-template-columns: 1fr;
+  }
+}

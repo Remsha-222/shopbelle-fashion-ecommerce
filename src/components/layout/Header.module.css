@@ -1,0 +1,186 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: blur(14px) saturate(1.1);
+  -webkit-backdrop-filter: blur(14px) saturate(1.1);
+  border-bottom: 1px solid transparent;
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.scrolled {
+  border-bottom-color: var(--line-soft);
+  box-shadow: 0 10px 30px -24px rgba(58, 44, 38, 0.6);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  height: var(--header-h);
+}
+
+.nav {
+  display: flex;
+  gap: 1.9rem;
+  margin-inline: auto;
+}
+
+.navLink {
+  position: relative;
+  padding-block: 0.4rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--ink-soft);
+  transition: color 0.25s ease;
+}
+
+.navLink::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  background: var(--mocha-deep);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.4s var(--ease-out);
+}
+
+.navLink:hover,
+.active {
+  color: var(--ink);
+}
+
+.navLink:hover::after,
+.active::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.iconButton {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  transition: background-color 0.2s ease;
+}
+
+.iconButton:hover {
+  background: var(--bg-deep);
+}
+
+.count {
+  position: absolute;
+  top: 4px;
+  right: 2px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--clay);
+  color: var(--cream);
+  font-size: 0.66rem;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+}
+
+.bump {
+  animation: bump 0.7s var(--ease-spring);
+}
+
+@keyframes bump {
+  30% {
+    transform: scale(1.25) rotate(-10deg);
+  }
+  60% {
+    transform: scale(0.95) rotate(6deg);
+  }
+}
+
+.menuButton {
+  display: none;
+}
+
+.searchPanel {
+  border-top: 1px solid var(--line-soft);
+  background: var(--surface);
+}
+
+.searchOpen {
+  animation: drop 0.45s var(--ease-out);
+}
+
+.searchPanel form {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding-block: 0.9rem;
+}
+
+.searchPanel input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.6rem 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  font-size: 1.05rem;
+  outline: none;
+}
+
+.searchPanel input:focus {
+  border-bottom-color: var(--ink);
+}
+
+.searchPanel button {
+  padding: 0.6rem 1.2rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--espresso);
+  color: var(--cream);
+  font-weight: 600;
+  font-size: 0.82rem;
+}
+
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+@media (max-width: 1060px) {
+  .nav {
+    display: none;
+  }
+  .menuButton {
+    display: grid;
+    margin-left: -10px;
+  }
+  .actions {
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 420px) {
+  .hideSmall {
+    display: none;
+  }
+}

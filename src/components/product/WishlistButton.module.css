@@ -1,0 +1,53 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 0;
+  color: var(--ink);
+  transition:
+    transform 0.25s var(--ease-spring),
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.button:active {
+  transform: scale(0.88);
+}
+
+.floating {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--surface-raised) 86%, transparent);
+  backdrop-filter: blur(6px);
+  box-shadow: var(--shadow-soft);
+}
+
+.inline {
+  min-height: 52px;
+  padding: 0 1.3rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  font-weight: 600;
+  font-size: 0.86rem;
+}
+
+.inline:hover {
+  border-color: var(--ink);
+}
+
+.active {
+  color: var(--clay);
+}
+
+.active svg {
+  animation: pop 0.5s var(--ease-spring);
+}
+
+@keyframes pop {
+  40% {
+    transform: scale(1.4);
+  }
+}

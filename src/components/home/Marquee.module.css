@@ -1,0 +1,36 @@
+.marquee {
+  overflow: hidden;
+  padding-block: 1.1rem;
+  border-block: 1px solid var(--line);
+  background: var(--bg-deep);
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: scroll 38s linear infinite;
+}
+
+.track span {
+  display: inline-flex;
+  align-items: center;
+  gap: 2rem;
+  padding-right: 2rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2.6vw, 2rem);
+  font-style: italic;
+  font-weight: 300;
+  white-space: nowrap;
+}
+
+.track i {
+  font-style: normal;
+  font-size: 0.9rem;
+  color: var(--clay);
+}
+
+@keyframes scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}

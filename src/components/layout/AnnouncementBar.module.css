@@ -1,0 +1,33 @@
+.bar {
+  display: grid;
+  place-items: center;
+  height: 36px;
+  overflow: hidden;
+  background: var(--espresso);
+  color: var(--cream);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  perspective: 400px;
+}
+
+.message {
+  padding-inline: 1rem;
+  text-align: center;
+  animation: flip 0.7s var(--ease-out);
+}
+
+@keyframes flip {
+  from {
+    opacity: 0;
+    transform: translateY(70%) rotateX(-80deg);
+  }
+}
+
+@media (max-width: 520px) {
+  .bar {
+    font-size: 0.64rem;
+    letter-spacing: 0.08em;
+  }
+}

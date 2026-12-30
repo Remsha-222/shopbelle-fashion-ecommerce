@@ -1,0 +1,33 @@
+.card {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.block {
+  border-radius: var(--radius);
+  background: linear-gradient(100deg, var(--bg-deep) 30%, var(--surface) 50%, var(--bg-deep) 70%);
+  background-size: 300% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+.image {
+  aspect-ratio: 4 / 5;
+}
+
+.line {
+  height: 0.9rem;
+  width: 70%;
+}
+
+.short {
+  width: 35%;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}

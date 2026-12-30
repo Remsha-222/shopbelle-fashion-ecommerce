@@ -1,0 +1,293 @@
+.wrap {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+}
+
+.stage {
+  --px: 0;
+  --py: 0;
+  position: relative;
+  width: min(100%, 520px);
+  aspect-ratio: 4 / 5;
+  perspective: 1100px;
+  transform-style: preserve-3d;
+}
+
+.arch {
+  position: absolute;
+  inset: 4% 12% 6%;
+  border-radius: var(--radius-arch);
+  background:
+    radial-gradient(90% 60% at 50% 18%, rgba(255, 246, 234, 0.55), transparent 70%),
+    linear-gradient(180deg, #cdb59e 0%, #b8957c 100%);
+  box-shadow:
+    inset 0 -30px 60px -30px rgba(58, 44, 38, 0.35),
+    var(--shadow-lift);
+  transform: translate3d(calc(var(--px) * -14px), calc(var(--py) * -10px), -60px);
+  animation: archIn 1.2s var(--ease-out) both;
+}
+
+.ring {
+  position: absolute;
+  inset: 0 6% 2%;
+  border: 1px solid rgba(58, 44, 38, 0.18);
+  border-radius: var(--radius-arch);
+  transform: translate3d(calc(var(--px) * -24px), calc(var(--py) * -16px), -120px);
+  animation: archIn 1.4s var(--ease-out) 0.15s both;
+}
+
+@keyframes archIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 40px, -60px) scale(0.86);
+  }
+}
+
+.figure {
+  position: absolute;
+  inset: 6% 10% 8%;
+  transform-style: preserve-3d;
+  transform: rotateY(calc(var(--px) * 14deg)) rotateX(calc(var(--py) * -8deg));
+  transition: transform 0.6s var(--ease-out);
+  animation: float 6s ease-in-out 4.2s infinite;
+}
+
+@keyframes float {
+  50% {
+    translate: 0 -8px;
+  }
+}
+
+.piece {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 14px 14px rgba(58, 44, 38, 0.2));
+  animation-duration: 1.1s;
+  animation-fill-mode: both;
+  animation-timing-function: var(--ease-spring);
+  backface-visibility: hidden;
+}
+
+.drop {
+  animation-name: drop;
+}
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -70%, 120px) rotateX(75deg) scale(0.85);
+  }
+  60% {
+    opacity: 1;
+  }
+}
+
+.swingLeft {
+  animation-name: swingLeft;
+}
+@keyframes swingLeft {
+  from {
+    opacity: 0;
+    transform: translate3d(-60%, -10%, 160px) rotateY(-110deg) rotateZ(-30deg);
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.swingRight {
+  animation-name: swingRight;
+}
+@keyframes swingRight {
+  from {
+    opacity: 0;
+    transform: translate3d(60%, -10%, 160px) rotateY(110deg) rotateZ(30deg);
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.snap {
+  animation-name: snap;
+  animation-duration: 0.8s;
+  filter: none;
+}
+@keyframes snap {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -6%, 260px) scale(1.5);
+  }
+}
+
+.rise {
+  animation-name: rise;
+  animation-duration: 1.3s;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 75%, 80px) rotateX(-85deg);
+  }
+  45% {
+    opacity: 1;
+  }
+}
+
+.fasten {
+  animation-name: fasten;
+  animation-duration: 0.7s;
+  transform-origin: 50% 46%;
+}
+@keyframes fasten {
+  from {
+    opacity: 0;
+    transform: scaleX(0.1);
+  }
+}
+
+.swingBag {
+  animation-name: swingBag;
+  animation-duration: 1.8s;
+  animation-timing-function: var(--ease-out);
+}
+@keyframes swingBag {
+  0% {
+    opacity: 0;
+    transform: translate3d(30%, -60%, 120px) rotateZ(-70deg);
+  }
+  35% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotateZ(22deg);
+  }
+  55% {
+    transform: rotateZ(-12deg);
+  }
+  72% {
+    transform: rotateZ(6deg);
+  }
+  86% {
+    transform: rotateZ(-2deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+.shadow {
+  position: absolute;
+  left: 28%;
+  right: 28%;
+  bottom: 4%;
+  height: 4%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(58, 44, 38, 0.35), transparent);
+  animation: shadowIn 1.4s var(--ease-out) 2.1s both;
+}
+
+@keyframes shadowIn {
+  from {
+    opacity: 0;
+    transform: scaleX(0.2);
+  }
+}
+
+.swatch {
+  position: absolute;
+  border-radius: 50%;
+  box-shadow:
+    inset -6px -8px 14px rgba(0, 0, 0, 0.18),
+    inset 6px 6px 12px rgba(255, 255, 255, 0.25),
+    0 18px 30px -12px rgba(58, 44, 38, 0.45);
+  transform: translate3d(calc(var(--px) * var(--z) * 0.35), calc(var(--py) * var(--z) * 0.3), var(--z));
+  animation: swatchIn 1s var(--ease-spring) var(--sd) both;
+  transition: transform 0.6s var(--ease-out);
+}
+
+@keyframes swatchIn {
+  from {
+    opacity: 0;
+    scale: 0;
+  }
+}
+
+.tag {
+  position: absolute;
+  display: grid;
+  padding: 0.55rem 0.85rem;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--surface-raised) 88%, transparent);
+  backdrop-filter: blur(8px);
+  box-shadow: var(--shadow-soft);
+  line-height: 1.25;
+  transform: translateZ(140px);
+  animation: tagIn 0.8s var(--ease-spring) both;
+}
+
+.tag small {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--clay);
+}
+
+.tag strong {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.tag em {
+  font-size: 0.74rem;
+  font-style: normal;
+  color: var(--ink-muted);
+}
+
+@keyframes tagIn {
+  from {
+    opacity: 0;
+    transform: translateZ(140px) translateY(14px) rotateX(-60deg);
+  }
+}
+
+.replay {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.replay:hover {
+  background: var(--espresso);
+  border-color: var(--espresso);
+  color: var(--cream);
+}
+
+.replay span {
+  font-size: 1rem;
+}
+
+@media (max-width: 560px) {
+  .tag {
+    padding: 0.4rem 0.6rem;
+  }
+  .tag strong {
+    font-size: 0.85rem;
+  }
+  .tag em {
+    display: none;
+  }
+}

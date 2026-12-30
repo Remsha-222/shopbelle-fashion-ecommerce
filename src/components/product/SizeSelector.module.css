@@ -1,0 +1,43 @@
+.sizes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.size {
+  min-width: 52px;
+  height: 48px;
+  padding: 0 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  font-weight: 600;
+  font-size: 0.88rem;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s var(--ease-spring);
+}
+
+.size:hover {
+  border-color: var(--ink);
+}
+
+.selected {
+  border-color: var(--espresso);
+  background: var(--espresso);
+  color: var(--cream);
+  transform: translateY(-2px);
+}
+
+.wide {
+  padding: 0 1.2rem;
+}
+
+.error {
+  margin-top: 0.6rem;
+  color: var(--danger);
+  font-size: 0.85rem;
+  font-weight: 600;
+}

@@ -1,0 +1,40 @@
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: 0.8rem;
+  padding: clamp(2.5rem, 8vw, 5rem) 1.5rem;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--surface) 60%, transparent);
+  text-align: center;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--bg-deep);
+  color: var(--mocha-deep);
+  animation: bob 3s ease-in-out infinite;
+}
+
+.title {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+}
+
+.text {
+  max-width: 28rem;
+  color: var(--ink-soft);
+}
+
+.action {
+  margin-top: 0.6rem;
+}
+
+@keyframes bob {
+  50% {
+    transform: translateY(-6px) rotate(-4deg);
+  }
+}

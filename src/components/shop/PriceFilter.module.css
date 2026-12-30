@@ -1,0 +1,70 @@
+.price {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.values {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 600;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.slider {
+  position: relative;
+  height: 24px;
+}
+
+.track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 3px;
+  border-radius: 3px;
+  transform: translateY(-50%);
+  background: linear-gradient(
+    90deg,
+    var(--line) var(--left),
+    var(--espresso) var(--left),
+    var(--espresso) calc(100% - var(--right)),
+    var(--line) calc(100% - var(--right))
+  );
+}
+
+.slider input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  margin: 0;
+  background: none;
+  pointer-events: none;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.slider input::-webkit-slider-thumb {
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--espresso);
+  border-radius: 50%;
+  background: var(--cream);
+  pointer-events: auto;
+  cursor: grab;
+  -webkit-appearance: none;
+}
+
+.slider input::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--espresso);
+  border-radius: 50%;
+  background: var(--cream);
+  pointer-events: auto;
+  cursor: grab;
+}
+
+.slider input::-webkit-slider-runnable-track {
+  background: none;
+}
